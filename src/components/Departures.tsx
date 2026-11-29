@@ -1,4 +1,4 @@
-import { createMemo, createSignal, onCleanup, Loading, For } from "solid-js";
+import { createMemo, createSignal, Errored, Loading, For } from "solid-js";
 
 interface Arrival {
   routeShortName: string;
@@ -7,21 +7,35 @@ interface Arrival {
   scheduledArrivalTime: number;
 }
 
-async function fetchArrivals(stopId: string) {
-    const res = await fetch(`https://api.pugetsound.onebusaway.org/api/where/arrivals-and-departures-for-stop/${stopId}.json?key=${import.meta.env.OBA_API_KEY}`)
-    if (!res.ok) throw new Error(`Error! ${res.status}`)
+async function fetchArrivals(id: number) {
+    const res = await fetch(`https://api.pugetsound.onebusaway.org/api/where/arrivals-and-departures-for-stop/1_75403.json?key=TEST`)
+    if (!res.ok) throw new Error(`${res.status}`)
 
     const json = await res.json();
     return json.data.entry.arrivalsAndDepartures;
 }
 
+
+
 export function StopArrivals() {
-    const [stopId, setStopId] = createSignal("40_100479")
+    const [stopId, setStopId] = createSignal(40_100479)
     const arrivals = createMemo(() => fetchArrivals(stopId()));
 
     return (
-        <Loading fallback={<p>Fetching data...</p>}>
-        <p>Test Route Name in mins</p>
-        </Loading>
+        <Errored fallback={(error, reset) => (
+            <>
+            <h3>Data Unavailable</h3>
+            <p>Failed to load {String(error())}</p>
+            <button onClick={reset}>Retry</button>
+            </>
+        )}>
+            <Loading fallback={<p>Fetching data...</p>}>
+                <For each={arrivals()}>
+                {(train) => (
+                    <li>Route {train.routeShortName} {train.tripHeadsign} in {train.predictedArrivalTime} or scheduled at {train.scheduledArrivalTime}</li>
+                )}
+            </For>
+            </Loading>
+        </Errored>
     )
 }
