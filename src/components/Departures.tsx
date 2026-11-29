@@ -7,8 +7,8 @@ interface Arrival {
   scheduledArrivalTime: number;
 }
 
-async function fetchArrivals(id: number) {
-    const res = await fetch(`https://api.pugetsound.onebusaway.org/api/where/arrivals-and-departures-for-stop/1_75403.json?key=TEST`)
+async function fetchArrivals(id: string) {
+    const res = await fetch(`https://api.pugetsound.onebusaway.org/api/where/arrivals-and-departures-for-stop/40_1121.json?key=TEST`)
     if (!res.ok) throw new Error(`${res.status}`)
 
     const json = await res.json();
@@ -18,7 +18,7 @@ async function fetchArrivals(id: number) {
 
 
 export function StopArrivals() {
-    const [stopId, setStopId] = createSignal(40_100479)
+    const [stopId, setStopId] = createSignal("40_100479")
     const arrivals = createMemo(() => fetchArrivals(stopId()));
 
     return (
@@ -32,7 +32,7 @@ export function StopArrivals() {
             <Loading fallback={<p>Fetching data...</p>}>
                 <For each={arrivals()}>
                 {(train) => (
-                    <li>Route {train.routeShortName} {train.tripHeadsign} in {train.predictedArrivalTime} or scheduled at {train.scheduledArrivalTime}</li>
+                    <li>{train.routeShortName} {train.tripHeadsign} in {train.predictedArrivalTime} or scheduled at {train.scheduledArrivalTime}</li>
                 )}
             </For>
             </Loading>
