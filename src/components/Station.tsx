@@ -76,7 +76,7 @@ export default function stationSelect() {
         <h2 class="title">{station() || "Select Station"}</h2>
         <Clock />
       </div>
-    <p>{route()} {direction()}</p>
+    <p>Arrivals for a station</p>
     <StopArrivals />
     </div>
     </div>

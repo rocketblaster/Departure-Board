@@ -3,6 +3,7 @@ import { createMemo, createSignal, Errored, Loading, For } from "solid-js";
 interface Arrival {
   routeShortName: string;
   tripHeadsign: string;
+  predicted: boolean;
   predictedArrivalTime: number;
   scheduledArrivalTime: number;
 }
@@ -20,6 +21,12 @@ async function fetchArrivals(id: string) {
 export function StopArrivals() {
     const [stopId, setStopId] = createSignal("40_100479")
     const arrivals = createMemo(() => fetchArrivals(stopId()));
+    const minutesAway = (arrival: Arrival) => {
+        const targetTime = arrival.predicted ? arrival.scheduledArrivalTime : arrival.scheduledArrivalTime;
+        const subtractMins = Math.round((targetTime - Date.now()) / 60_000);
+        if (subtractMins <= 0) return "Now"
+        return `${subtractMins} min`
+    }
 
     return (
         <Errored fallback={(error, reset) => (
@@ -32,7 +39,7 @@ export function StopArrivals() {
             <Loading fallback={<p>Fetching data...</p>}>
                 <For each={arrivals()}>
                 {(train) => (
-                    <li>{train.routeShortName} {train.tripHeadsign} in {train.predictedArrivalTime} or scheduled at {train.scheduledArrivalTime}</li>
+                    <li>{train.routeShortName} to {train.tripHeadsign} in {minutesAway(train)}</li>
                 )}
             </For>
             </Loading>
