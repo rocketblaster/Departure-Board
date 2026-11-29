@@ -37,7 +37,7 @@ export function StopArrivals() {
             </>
         )}>
             <Loading fallback={<p>Fetching data...</p>}>
-                <For each={arrivals()}>
+                <For each={arrivals()} fallback={<p>No trains running at the moment</p>}>
                 {(train) => (
                     <li>{train.routeShortName} to {train.tripHeadsign} in {minutesAway(train)}</li>
                 )}
