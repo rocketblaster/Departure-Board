@@ -19,10 +19,10 @@ async function fetchArrivals(id: string) {
 
 
 export function StopArrivals() {
-    const [stopId, setStopId] = createSignal("40_100479")
+    const [stopId, setStopId] = createSignal("40_1108")
     const arrivals = createMemo(() => fetchArrivals(stopId()));
     const minutesAway = (arrival: Arrival) => {
-        const targetTime = arrival.predicted ? arrival.scheduledArrivalTime : arrival.scheduledArrivalTime;
+        const targetTime = arrival.predicted ? arrival.predictedArrivalTime : arrival.scheduledArrivalTime;
         const subtractMins = Math.round((targetTime - Date.now()) / 60_000);
         if (subtractMins <= 0) return "Now"
         return `${subtractMins} min`
@@ -41,7 +41,7 @@ export function StopArrivals() {
                 {(train) => (
                     <li>{train.routeShortName} to {train.tripHeadsign} in {minutesAway(train)}</li>
                 )}
-            </For>
+                </For>
             </Loading>
         </Errored>
     )
