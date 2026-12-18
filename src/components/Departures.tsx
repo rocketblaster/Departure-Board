@@ -1,4 +1,4 @@
-import { createMemo, Errored, Loading, For } from "solid-js";
+import { createMemo, Errored, Loading, For, createSignal, createEffect, onSettled } from "solid-js";
 
 const API_KEY = import.meta.env.VITE_OBA_API_KEY || "TEST";
 
@@ -21,7 +21,23 @@ async function fetchArrivals(id: string) {
 
 
 export function StopArrivals(props: {stopId: string}) {
-    const arrivals = createMemo(() => fetchArrivals(props.stopId));
+    const [pollTick, setPollTick] = createSignal(0);
+    const [now, setNow] = createSignal(Date.now());
+
+    onSettled(() => {
+        const fetchTimer = setInterval(() => setPollTick((n) => n + 1), 30_000);
+        const clockTimer = setInterval(() => setNow(Date.now()), 10_000);
+
+        return () => {
+      clearInterval(fetchTimer);
+      clearInterval(clockTimer);
+    };
+    });
+
+    const arrivals = createMemo(() => {
+        pollTick();
+        return fetchArrivals(props.stopId)
+    });
     const minutesAway = (arrival: Arrival) => {
         const targetTime = arrival.predicted ? arrival.predictedArrivalTime : arrival.scheduledArrivalTime;
         const subtractMins = Math.round((targetTime - Date.now()) / 60_000);
