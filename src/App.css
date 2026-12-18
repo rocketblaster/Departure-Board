@@ -7,36 +7,28 @@ body {
   text-align: center;
 }
 
-select {
-  padding: 0.5rem;
-  border: 1px solid navy;
-  border-radius: 5px;
-  margin: 0.5rem;
-  font-size: 1rem;
+button {
+  font-size: 16px;
+  background-color: #1a1a1a;
+  color: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
   cursor: pointer;
+  outline: none;
+  box-shadow: none;
 }
 
-option {
-  padding: 0.5rem;
-}
-
-option:hover {
-  background-color: aqua;
+button:hover {
+  background-color: #464646;
 }
 
 .card {
   text-align: left;
   margin: 0.5rem 0.75rem;
   padding: 2rem;
-  background-color: grey;
-  border: 5px solid orange;
-}
-
-.screen {
   color: white;
-  margin: 0.5rem 0.75rem;
-  padding: 2rem;
   background-color: #262626;
+  border: 5px solid orange;
 }
 
 .title {
@@ -48,11 +40,4 @@ option:hover {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-}
-
-svg {
-  width: 400px;
-  height: 200px;
-  border: 1px solid #ccc;
-  background-color: #f9f9f9;
 }
