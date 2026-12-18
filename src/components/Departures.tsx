@@ -1,4 +1,4 @@
-import { createMemo, createSignal, Errored, Loading, For } from "solid-js";
+import { createMemo, Errored, Loading, For } from "solid-js";
 
 const API_KEY = import.meta.env.VITE_OBA_API_KEY || "TEST";
 
@@ -21,7 +21,6 @@ async function fetchArrivals(id: string) {
 
 
 export function StopArrivals(props: {stopId: string}) {
-    const [stopId, setStopId] = createSignal("40_1108")
     const arrivals = createMemo(() => fetchArrivals(props.stopId));
     const minutesAway = (arrival: Arrival) => {
         const targetTime = arrival.predicted ? arrival.predictedArrivalTime : arrival.scheduledArrivalTime;
@@ -33,15 +32,21 @@ export function StopArrivals(props: {stopId: string}) {
     return (
         <Errored fallback={(error, reset) => (
             <>
-            <h3>Data Unavailable</h3>
+            <div class="status-message">
+            <h3>&#9888; Data Unavailable</h3>
             <p>Failed to load {String(error())}</p>
             <button onClick={reset}>Retry</button>
+            </div>
             </>
         )}>
             <Loading fallback={<p>Fetching data...</p>}>
                 <For each={arrivals()} fallback={<p>No trains running at the moment</p>}>
                 {(train) => (
-                    <li>{train.routeShortName} to {train.tripHeadsign} in {minutesAway(train)}</li>
+                    <ul class="list">
+                        <li style="row">
+                            {train.routeShortName} to {train.tripHeadsign} in {minutesAway(train)}
+                        </li>
+                    </ul>
                 )}
                 </For>
             </Loading>

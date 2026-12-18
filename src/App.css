@@ -29,6 +29,8 @@ button:hover {
   color: white;
   background-color: #262626;
   border: 5px solid orange;
+  border-radius: 12px;
+  box-shadow: 4px 8px #ccc;
 }
 
 .title {
@@ -40,4 +42,27 @@ button:hover {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+}
+
+.status-message {
+  background-color: #FFB000;
+  color: black;
+  padding: 2rem;
+}
+
+.list {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  transition: opacity 0.2s ease;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.route {
+  background-color: #3dae2a;
 }
