@@ -14,13 +14,21 @@ export default function StationSelect() {
 
   return (
   <div class="card">
-      <div class="nav-container">
-        <h2 class="title">{station() || "Select Station"}</h2>
+    <div class="nav-container">
+    <h2 class="title">{station() || "Select Station"}</h2>
+    {/* This is my real-time clock. */}
+    <Clock /> 
+    </div>
+      <div class="labels">
+        <h3>Route</h3>
         <button onClick={changeDirection} >
-          Currently {direction()}
-    </button>
-        <Clock />
+          {direction()} &#8646;
+        </button>
+        <div class="label">Time</div>
       </div>
+      <div class="title">
+      </div>  
+      {/* Departures */}
     <StopArrivals stopId={stopId()}/>
     </div>
   );
