@@ -1,5 +1,7 @@
 import { createMemo, createSignal, Errored, Loading, For } from "solid-js";
 
+const API_KEY = import.meta.env.VITE_OBA_API_KEY || "TEST";
+
 interface Arrival {
   routeShortName: string;
   tripHeadsign: string;
@@ -9,7 +11,7 @@ interface Arrival {
 }
 
 async function fetchArrivals(id: string) {
-    const res = await fetch(`https://api.pugetsound.onebusaway.org/api/where/arrivals-and-departures-for-stop/40_1121.json?key=TEST`)
+    const res = await fetch(`https://api.pugetsound.onebusaway.org/api/where/arrivals-and-departures-for-stop/${id}.json?key=${API_KEY}`)
     if (!res.ok) throw new Error(`${res.status}`)
 
     const json = await res.json();
@@ -18,9 +20,9 @@ async function fetchArrivals(id: string) {
 
 
 
-export function StopArrivals() {
+export function StopArrivals(props: {stopId: string}) {
     const [stopId, setStopId] = createSignal("40_1108")
-    const arrivals = createMemo(() => fetchArrivals(stopId()));
+    const arrivals = createMemo(() => fetchArrivals(props.stopId));
     const minutesAway = (arrival: Arrival) => {
         const targetTime = arrival.predicted ? arrival.predictedArrivalTime : arrival.scheduledArrivalTime;
         const subtractMins = Math.round((targetTime - Date.now()) / 60_000);

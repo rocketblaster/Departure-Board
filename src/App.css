@@ -49,3 +49,10 @@ option:hover {
   justify-content: space-between;
   align-items: baseline;
 }
+
+svg {
+  width: 400px;
+  height: 200px;
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+}
