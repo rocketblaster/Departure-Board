@@ -1,4 +1,4 @@
-import { createMemo, Errored, Loading, For, createSignal, createEffect, onSettled } from "solid-js";
+import { createMemo, Errored, Loading, For, createSignal, isPending, onSettled } from "solid-js";
 
 const API_KEY = import.meta.env.VITE_OBA_API_KEY || "TEST";
 
@@ -58,7 +58,7 @@ export function StopArrivals(props: {stopId: string}) {
             <Loading fallback={<p>Fetching data...</p>}>
                 <For each={arrivals()} fallback={<p>No trains running at the moment</p>}>
                 {(train) => (
-                    <ul class="list">
+                    <ul class={isPending(arrivals) ? "list stale" : "list"}>
                         <li style="row">
                             {train.routeShortName} to {train.tripHeadsign} in {minutesAway(train)}
                         </li>

@@ -66,3 +66,8 @@ button:hover {
 .route {
   background-color: #3dae2a;
 }
+
+/* Dim the fade */
+.stale {
+  opacity: 0.5;
+}
