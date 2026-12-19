@@ -28,7 +28,7 @@ button:hover {
   padding: 2rem;
   color: white;
   background-color: #262626;
-  border: 5px solid orange;
+  border: 5px solid #ffa500;
   border-radius: 12px;
   box-shadow: 4px 8px #ccc;
 }
@@ -76,4 +76,22 @@ button:hover {
   width: 100%;
   padding: 0;
   margin: 0;
+}
+
+.bottom-container {
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  margin: 8px;
+  color: blue;
+}
+
+a:hover {
+  color: #6B6BFF;
+}
+
+h1 {
+  color: #2263be;
 }
